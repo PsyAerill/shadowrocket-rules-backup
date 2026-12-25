@@ -2,7 +2,13 @@
 
 每天北京时间 13:27（UTC 05:27），[GitHub Actions](https://github.com/PsyAerill/shadowrocket-rules-backup/actions/workflows/backup.yml) 从两个公开仓库读取 35 份文件，原样保存在 [rules](rules/) 目录。实际启动时间取决于 GitHub 的任务队列。同步失败时，原有链接继续提供上一次校验通过的版本。
 
-## 在 Shadowrocket 中引用
+## iPhone 导入
+
+复制 [iPhone.conf 的下载链接](https://cdn.jsdelivr.net/gh/PsyAerill/shadowrocket-rules-backup@main/iPhone.conf)，在 Shadowrocket 的「配置」页面点击右上角「＋」，粘贴并下载。点击文件选择「使用配置」，再把首页的「全局路由」设为「配置」。
+
+配置使用手机已有节点。ChatGPT、Claude 和 Gemini 的主要域名由 AI-SV 组处理，优先匹配名称中含硅谷、矽谷或 Silicon Valley 的节点，备用策略跟随首页。导入后请检查「硅谷节点」分组是否匹配到目标线路。
+
+## 单独引用规则表
 
 以下链接通过 jsDelivr 读取本仓库的 main 分支，缓存可能导致更新延迟。将所需的规则放在配置文件的 `[Rule]` 段、其他可能匹配同一域名的通用规则之前。以下示例使用内置策略，具体策略可以换成自己的分组名。
 
@@ -11,7 +17,7 @@ RULE-SET,https://cdn.jsdelivr.net/gh/PsyAerill/shadowrocket-rules-backup@main/ru
 RULE-SET,https://cdn.jsdelivr.net/gh/PsyAerill/shadowrocket-rules-backup@main/rules/AI.list,PROXY
 ```
 
-仓库只提供规则表，不含节点、订阅或个人配置。
+仓库提供通用配置和规则表，不含节点凭据、订阅链接或个人配置。
 
 ## 来源与许可
 
