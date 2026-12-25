@@ -4,11 +4,11 @@
 
 ## 在 Shadowrocket 中引用
 
-将所需的规则放在配置文件的 `[Rule]` 段、其他可能匹配同一域名的通用规则之前。以下示例使用内置策略，具体策略可以换成自己的分组名。
+以下链接通过 jsDelivr 读取本仓库的 main 分支，缓存可能导致更新延迟。将所需的规则放在配置文件的 `[Rule]` 段、其他可能匹配同一域名的通用规则之前。以下示例使用内置策略，具体策略可以换成自己的分组名。
 
 ```ini
-RULE-SET,https://raw.githubusercontent.com/PsyAerill/shadowrocket-rules-backup/main/rules/sr_ad_only.conf,REJECT
-RULE-SET,https://raw.githubusercontent.com/PsyAerill/shadowrocket-rules-backup/main/rules/AI.list,PROXY
+RULE-SET,https://cdn.jsdelivr.net/gh/PsyAerill/shadowrocket-rules-backup@main/rules/sr_ad_only.conf,REJECT
+RULE-SET,https://cdn.jsdelivr.net/gh/PsyAerill/shadowrocket-rules-backup@main/rules/AI.list,PROXY
 ```
 
 仓库只提供规则表，不含节点、订阅或个人配置。
