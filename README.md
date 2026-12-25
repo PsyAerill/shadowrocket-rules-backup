@@ -1,6 +1,19 @@
-# Shadowrocket 规则私有备份
+# Shadowrocket 规则镜像
 
-每天北京时间 13:27（UTC 05:27），GitHub Actions 从两个公开仓库读取 35 份文件，原样保存在 [rules](rules/) 目录。实际启动时间取决于 GitHub 的任务队列。备份与正在使用的 Shadowrocket 配置相互独立。
+每天北京时间 13:27（UTC 05:27），[GitHub Actions](https://github.com/PsyAerill/shadowrocket-rules-backup/actions/workflows/backup.yml) 从两个公开仓库读取 35 份文件，原样保存在 [rules](rules/) 目录。实际启动时间取决于 GitHub 的任务队列。同步失败时，原有链接继续提供上一次校验通过的版本。
+
+## 在 Shadowrocket 中引用
+
+将所需的规则放在配置文件的 `[Rule]` 段、其他可能匹配同一域名的通用规则之前。以下示例使用内置策略，具体策略可以换成自己的分组名。
+
+```ini
+RULE-SET,https://raw.githubusercontent.com/PsyAerill/shadowrocket-rules-backup/main/rules/sr_ad_only.conf,REJECT
+RULE-SET,https://raw.githubusercontent.com/PsyAerill/shadowrocket-rules-backup/main/rules/AI.list,PROXY
+```
+
+仓库只提供规则表，不含节点、订阅或个人配置。
+
+## 来源与许可
 
 | 来源 | 备份内容 |
 | --- | --- |
@@ -13,4 +26,17 @@
 2. 日志列出两份上游提交编号和校验结果。下载失败、格式异常、分流条数与文件头不符，或单个文件体积较上一版缩小超过 30% 时，本次备份停止，上一版保留。
 3. 在仓库的提交历史里选择目标日期，打开 rules 目录并下载需要的文件。只有文件内容变化时才会产生新提交。
 
-同步只读取 [sync.py](sync.py) 中列出的公开规则。工作流使用本次运行的 GitHub 临时令牌，不需要保存个人令牌。请保持此仓库私有，避免加入节点、订阅链接和个人配置。
+## 分流表的上游数据
+
+各表保留原始 `SOURCES` 标注。依照 [SynlenceLab 的来源说明](https://github.com/SynlenceLab/SynlenceRule#数据来源与许可证)，各来源保留各自许可。相关许可文本见 [licenses](licenses/)。
+
+| 标注 | 来源 | 上游标注的许可 |
+| --- | --- | --- |
+| handmade | [SynlenceRule](https://github.com/SynlenceLab/SynlenceRule) | GPL-3.0 |
+| fork | [SynlenceLab/ios_rule_script](https://github.com/SynlenceLab/ios_rule_script) | GPL-2.0 |
+| dlc | [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) | MIT |
+| acl4ssr | [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | CC BY-SA 4.0 |
+| loyalsoldier | [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) | GPL-3.0 |
+| quixoticheart | [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) | GPL-3.0 |
+| fmz200 | [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) | GPL-3.0 |
+| lmfirefly | [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) | 上游未声明 |
