@@ -1,0 +1,34 @@
+name: Back up Shadowrocket rules
+
+on:
+  schedule:
+    - cron: '27 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: shadowrocket-backup
+
+jobs:
+  backup:
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Download and validate all 35 files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 sync.py
+      - name: Save changed rules
+        run: |
+          git add -- rules
+          if git diff --cached --quiet; then
+            echo "No rule changes"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Back up upstream rules for $(date -u +%F)"
+          git push
